@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Search Students</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input { padding: 10px; width: 300px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <h2>Live Search – Student Filter</h2>
+
+    <input type="text" id="searchInput" placeholder="Search by Name or Roll Number">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody id="studentTable">
+            <tr><td>101</td><td>Akash</td></tr>
+            <tr><td>102</td><td>Lahari</td></tr>
+            <tr><td>103</td><td>Rohit</td></tr>
+            <tr><td>104</td><td>Meena</td></tr>
+            <tr><td>105</td><td>Praveen</td></tr>
+        </tbody>
+    </table>
+
+    <script>
+        const searchInput = document.getElementById("searchInput");
+
+        searchInput.addEventListener("keyup", function () {
+            const filter = searchInput.value.toLowerCase();
+            const rows = document.querySelectorAll("#studentTable tr");
+
+            rows.forEach(row => {
+                const roll = row.cells[0].textContent.toLowerCase();
+                const name = row.cells[1].textContent.toLowerCase();
+
+                // Check match
+                if (roll.includes(filter) || name.includes(filter)) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
